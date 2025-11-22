@@ -1,0 +1,15 @@
+<div class="producto-list-container">
+  <h2>Lista de Productos</h2>
+  <div class="acciones">
+    <button class="boton-nuevo" (click)="onNewProduct()">Nuevo producto</button>
+  </div>
+  <div class="producto-grid">
+    @for (prod of productos; track prod.id) {
+      <app-producto-card 
+        [producto]="prod"
+        (eliminar)="onProductoEliminado($event)">
+      </app-producto-card>
+      
+    }
+  </div>
+</div>
